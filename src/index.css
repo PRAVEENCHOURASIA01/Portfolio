@@ -1,144 +1,163 @@
-/**
- * INDEX.CSS - Global Styles
- *
- * This file contains:
- * - Tailwind CSS directives
- * - Custom animations
- * - Global styles
- * - Font imports
- *
- * WHAT YOU CAN EDIT:
- * - Font family: Change the Google Fonts import
- * - Colors: Modify CSS variables if needed
- * - Animations: Adjust animation timings
- */
-
-/* Tailwind CSS directives */
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Google Fonts - Using JetBrains Mono for code-like feel and Outfit for modern aesthetic */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@theme {
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
-/* Base layer - global styles */
-@layer base {
-  /* Smooth scrolling for the entire page */
-  html {
-    scroll-behavior: smooth;
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
-
-  /* Body styles */
-  body {
-    @apply bg-gray-900 text-white;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-
-  /* Code and monospace text */
-  code,
-  pre {
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  /* Selection color */
-  ::selection {
-    @apply bg-cyan-500 text-white;
+  @keyframes blink {
+    50% { opacity: 0; }
   }
 }
 
-/* Custom animations */
-@layer utilities {
-  /* Blob animation for floating gradients */
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-    }
-    33% {
-      transform: translate(30px, -50px) scale(1.1);
-    }
-    66% {
-      transform: translate(-20px, 20px) scale(0.9);
-    }
-    100% {
-      transform: translate(0px, 0px) scale(1);
-    }
-  }
+:root {
+  --bg: #f6f4ee;
+  --bg-2: #ece9e0;
+  --fg: #0b0d12;
+  --muted: #4b5160;
+  --faint: #8a8f9c;
+  --card: rgba(255, 255, 255, 0.65);
+  --line: rgba(11, 13, 18, 0.1);
+  --accent: #1d7fe0;
+  --accent-2: #7c3aed;
+  --accent-3: #0d9488;
+  --glow: rgba(29, 127, 224, 0.18);
+  color-scheme: light;
+}
 
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
+.dark {
+  --bg: #05070b;
+  --bg-2: #0a0d14;
+  --fg: #ece6d6;
+  --muted: #a3a8b5;
+  --faint: #5f6573;
+  --card: rgba(17, 21, 31, 0.55);
+  --line: rgba(236, 230, 214, 0.09);
+  --accent: #3da9ff;
+  --accent-2: #8b5cf6;
+  --accent-3: #2dd4bf;
+  --glow: rgba(61, 169, 255, 0.22);
+  color-scheme: dark;
+}
 
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
 
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
 
-  /* Grid background pattern */
-  .bg-grid-pattern {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 50px 50px;
-  }
+::selection {
+  background: var(--accent);
+  color: #05070b;
+}
 
-  /* Gradient text effect */
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-cyan-400 to-purple-500;
-  }
+/* Subtle grain + grid used behind sections */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
 
-  /* Card hover glow effect */
-  .card-glow {
-    @apply transition-shadow duration-300;
-  }
+.glass {
+  background: var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
 
-  .card-glow:hover {
-    box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
-  }
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 55%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 1px var(--line), 0 20px 60px -20px var(--glow);
+}
+
+/* Animated gradient border for featured items */
+.border-anim {
+  position: relative;
+  isolation: isolate;
+}
+.border-anim::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle, 0deg), var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 6s linear infinite;
+  z-index: -1;
+  opacity: 0.7;
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle {
+  to { --angle: 360deg; }
 }
 
 /* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--faint); }
+
+/* Hide the native cursor only when the custom cursor is active (fine pointers) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
 }
 
-::-webkit-scrollbar-track {
-  @apply bg-gray-900;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-700 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-cyan-500;
-}
-
-/* Focus styles for accessibility */
-button:focus,
-a:focus,
-input:focus,
-textarea:focus {
-  @apply outline-none ring-2 ring-cyan-400 ring-offset-2 ring-offset-gray-900;
-}
-
-/* Remove focus ring for mouse users */
-button:focus:not(:focus-visible),
-a:focus:not(:focus-visible) {
-  @apply outline-none ring-0;
-}
-
-/* Loading animation (optional - for future use) */
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

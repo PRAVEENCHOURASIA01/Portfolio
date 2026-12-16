@@ -1,32 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- SEO Meta Tags - EDIT THESE -->
-    <meta name="description" content="Praveen Chourasia - Robotics Software Engineer specializing in AI, ROS2, and Computer Vision. View my portfolio of autonomous systems and robotics projects." />
-    <meta name="keywords" content="Robotics Engineer, ROS2, Computer Vision, AI, Autonomous Systems, Machine Learning" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Praveen Chourasia | AI Engineer: LLMs, RAG & Agents</title>
+    <meta
+      name="description"
+      content="Praveen Chourasia is an AI engineer building LLM systems end to end: GPTs trained from scratch, production RAG, MCP servers for AI agents, and real-time edge AI."
+    />
+    <meta name="keywords" content="AI Engineer, LLM, RAG, AI Agents, MCP, Machine Learning, PyTorch, Computer Vision, Edge AI, Praveen Chourasia" />
     <meta name="author" content="Praveen Chourasia" />
+    <meta name="theme-color" content="#05070b" />
+    <link rel="canonical" href="https://praveen007.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph Meta Tags for Social Media Sharing -->
-    <meta property="og:title" content="Praveen Chourasia - Robotics Software Engineer" />
-    <meta property="og:description" content="Portfolio showcasing robotics, AI, and computer vision projects" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yourwebsite.com" />
-    <meta property="og:image" content="https://yourwebsite.com/og-image.jpg" />
-
-    <!-- Twitter Card Meta Tags -->
+    <meta property="og:url" content="https://praveen007.vercel.app/" />
+    <meta property="og:title" content="Praveen Chourasia | AI Engineer" />
+    <meta property="og:description" content="LLMs trained from scratch, production RAG, MCP servers for AI agents, and real-time edge AI." />
+    <meta property="og:image" content="https://praveen007.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Praveen Chourasia - Robotics Software Engineer" />
-    <meta name="twitter:description" content="Portfolio showcasing robotics, AI, and computer vision projects" />
-    <meta name="twitter:image" content="https://yourwebsite.com/twitter-image.jpg" />
+    <meta name="twitter:site" content="@pcodes007" />
+    <meta name="twitter:title" content="Praveen Chourasia | AI Engineer" />
+    <meta name="twitter:description" content="LLMs trained from scratch, production RAG, MCP servers for AI agents, and real-time edge AI." />
+    <meta name="twitter:image" content="https://praveen007.vercel.app/og-image.png" />
 
-    <title>Praveen Chourasia | Robotics Software Engineer</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Praveen Chourasia",
+        "jobTitle": "AI Engineer",
+        "url": "https://praveen007.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+        "alumniOf": "SRM Institute of Science and Technology",
+        "sameAs": [
+          "https://github.com/PRAVEENCHOURASIA01",
+          "https://www.linkedin.com/in/praveen-chourasia/",
+          "https://x.com/pcodes007"
+        ]
+      }
+    </script>
+
+    <!-- Apply the saved theme before first paint (dark by default) -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light") document.documentElement.classList.remove("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui; color: #ece6d6; background: #05070b">
+        <h1>Praveen Chourasia: AI Engineer</h1>
+        <p>LLMs · RAG · AI agents · Edge AI. Contact: pcodes007@gmail.com · github.com/PRAVEENCHOURASIA01</p>
+      </div>
+    </noscript>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
